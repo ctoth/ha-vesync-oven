@@ -1,0 +1,12 @@
+{
+  "domain": "vesync_oven",
+  "name": "VeSync Oven",
+  "codeowners": ["@ctoth"],
+  "dependencies": ["vesync"],
+  "documentation": "https://github.com/ctoth/ha-vesync-oven",
+  "issue_tracker": "https://github.com/ctoth/ha-vesync-oven/issues",
+  "iot_class": "cloud_polling",
+  "integration_type": "device",
+  "version": "0.1.0",
+  "config_flow": false
+}

@@ -1,0 +1,6 @@
+{
+  "name": "VeSync Oven",
+  "render_readme": true,
+  "domains": ["vesync_oven"],
+  "homeassistant": "2026.4.0"
+}

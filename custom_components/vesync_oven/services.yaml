@@ -1,0 +1,475 @@
+refresh:
+  name: Refresh
+  description: Refresh VeSync oven status immediately.
+
+refresh_presets:
+  name: Refresh presets
+  description: Refresh VeSync oven preset recipe attributes immediately.
+
+end_cook:
+  name: End cook
+  description: Stop the active VeSync oven cook, if one is running.
+
+set_light:
+  name: Set light
+  description: Set the oven cavity light.
+  fields:
+    enabled:
+      required: true
+      selector:
+        boolean:
+
+set_temp_unit:
+  name: Set temperature unit
+  description: Set the oven temperature unit.
+  fields:
+    unit:
+      required: true
+      selector:
+        select:
+          options:
+            - F
+            - C
+
+set_time:
+  name: Set cook time
+  description: Adjust the active cook time, in seconds.
+  fields:
+    cook_set_time:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    has_linkage:
+      required: false
+      default: false
+      selector:
+        boolean:
+
+set_level:
+  name: Set level
+  description: Set an active level control, such as fan, shade, or slice level.
+  fields:
+    id:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    level:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    type:
+      required: true
+      selector:
+        text:
+
+skip_step:
+  name: Skip step
+  description: Skip the current cook step.
+  fields:
+    type:
+      required: true
+      selector:
+        text:
+
+preheat_cook:
+  name: Preheat cook
+  description: Start the oven preheat action. Requires confirm set to START_OVEN.
+  fields:
+    confirm:
+      required: true
+      selector:
+        text:
+
+quit_sync_finish:
+  name: Quit sync finish
+  description: Dismiss the app/device synchronized finish state.
+
+start_cook:
+  name: Start cook
+  description: Start a single-stage cook. Requires confirm set to START_OVEN.
+  fields:
+    confirm:
+      required: true
+      selector:
+        text:
+    mode:
+      required: true
+      selector:
+        text:
+    cook_set_time:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    cook_temp:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    recipe_id:
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          mode: box
+    recipe_name:
+      required: false
+      selector:
+        text:
+    recipe_type:
+      required: false
+      default: 3
+      selector:
+        number:
+          min: 0
+          mode: box
+    has_preheat:
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 1
+          mode: box
+    temp_unit:
+      required: false
+      default: F
+      selector:
+        select:
+          options:
+            - F
+            - C
+    ready_start:
+      required: false
+      default: false
+      selector:
+        boolean:
+    has_warm:
+      required: false
+      default: false
+      selector:
+        boolean:
+    has_linkage:
+      required: false
+      default: false
+      selector:
+        boolean:
+    category_id:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    upc:
+      required: false
+      selector:
+        text:
+    preset_id:
+      required: false
+      selector:
+        text:
+    level:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    slices:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    shade:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    preheat_temp:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    shake_time:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    wind_mode:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    taste:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    start_act:
+      required: false
+      selector:
+        object:
+    custom_expand:
+      required: false
+      selector:
+        object:
+
+start_preset:
+  name: Start preset
+  description: Start a cook from one of the oven's live preset recipes. Requires confirm set to START_OVEN.
+  fields:
+    confirm:
+      required: true
+      selector:
+        text:
+    mode:
+      required: true
+      selector:
+        text:
+    ready_start:
+      required: false
+      default: false
+      selector:
+        boolean:
+    cook_set_time:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    cook_temp:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    temp_unit:
+      required: false
+      selector:
+        select:
+          options:
+            - F
+            - C
+    recipe_name:
+      required: false
+      selector:
+        text:
+    recipe_id:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    recipe_type:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    has_preheat:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 1
+          mode: box
+    has_warm:
+      required: false
+      selector:
+        boolean:
+    level:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    slices:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    shade:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    preheat_temp:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    shake_time:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    wind_mode:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    taste:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    custom_expand:
+      required: false
+      selector:
+        object:
+
+start_step_cook:
+  name: Start step cook
+  description: Start a multi-step cook. Requires confirm set to START_OVEN.
+  fields:
+    confirm:
+      required: true
+      selector:
+        text:
+    steps:
+      required: true
+      selector:
+        object:
+    has_preheat:
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 1
+          mode: box
+    preheat_temp:
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          mode: box
+    temp_unit:
+      required: false
+      default: F
+      selector:
+        select:
+          options:
+            - F
+            - C
+    ready_start:
+      required: false
+      default: true
+      selector:
+        boolean:
+
+start_multi_cook:
+  name: Start multi cook
+  description: Start the app's multi-cook request. Requires confirm set to START_OVEN.
+  fields:
+    confirm:
+      required: true
+      selector:
+        text:
+    sync_type:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    temp_unit:
+      required: true
+      selector:
+        select:
+          options:
+            - F
+            - C
+    work_chamber:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    ready_start:
+      required: false
+      default: true
+      selector:
+        boolean:
+    cook_configs:
+      required: true
+      selector:
+        object:
+
+reset_all_preset_recipes:
+  name: Reset all preset recipes
+  description: Reset all oven presets to VeSync defaults. Requires confirm set to MODIFY_PRESETS.
+  fields:
+    confirm:
+      required: true
+      selector:
+        text:
+
+reset_preset_recipe:
+  name: Reset preset recipe
+  description: Reset one oven preset to the VeSync default. Requires confirm set to MODIFY_PRESETS.
+  fields:
+    confirm:
+      required: true
+      selector:
+        text:
+    mode:
+      required: true
+      selector:
+        text:
+    level:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+
+update_preset_recipe:
+  name: Update preset recipe
+  description: Update one oven preset recipe. Requires confirm set to MODIFY_PRESETS.
+  fields:
+    confirm:
+      required: true
+      selector:
+        text:
+    recipe:
+      required: true
+      selector:
+        object:
+
+raw_bypass:
+  name: Raw bypass
+  description: Call an arbitrary VeSync bypassV2 method. Requires confirm set to RAW_BYPASS.
+  fields:
+    confirm:
+      required: true
+      selector:
+        text:
+    method:
+      required: true
+      selector:
+        text:
+    data:
+      required: false
+      selector:
+        object:
